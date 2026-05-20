@@ -1,0 +1,38 @@
+/* 元素高亮覆盖层 */
+#ces-highlight-overlay {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2147483647;
+  border: 2px solid #4A90D9;
+  background: rgba(74, 144, 217, 0.08);
+  border-radius: 2px;
+  transition: all 0.08s ease;
+  display: none;
+}
+
+/* Toast 提示 */
+#ces-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  background: #333;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: "Microsoft YaHei", -apple-system, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 80vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#ces-toast.ces-toast--visible {
+  opacity: 1;
+}

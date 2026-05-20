@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>元素选择器捕获工具</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 260px;
+    padding: 16px;
+    font-family: "Microsoft YaHei", -apple-system, sans-serif;
+    font-size: 14px;
+    background: #fff;
+    color: #333;
+  }
+  h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+    text-align: center;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .row label {
+    font-weight: 500;
+    cursor: pointer;
+  }
+  select {
+    padding: 4px 8px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 13px;
+    background: #fff;
+    cursor: pointer;
+  }
+  select:focus {
+    outline: none;
+    border-color: #4A90D9;
+  }
+  .toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .toggle .slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle .slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .toggle input:checked + .slider {
+    background: #4A90D9;
+  }
+  .toggle input:checked + .slider::before {
+    transform: translateX(20px);
+  }
+  .hint {
+    font-size: 11px;
+    color: #999;
+    margin-top: 8px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .hint kbd {
+    display: inline-block;
+    background: #f0f0f0;
+    border: 1px solid #d0d0d0;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 11px;
+    font-family: inherit;
+  }
+  .divider {
+    height: 1px;
+    background: #eee;
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+  <h3>元素选择器捕获</h3>
+
+  <div class="row">
+    <label for="toggle">启用捕获</label>
+    <label class="toggle">
+      <input type="checkbox" id="toggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="row">
+    <label for="format">复制格式</label>
+    <select id="format">
+      <option value="css">CSS 选择器</option>
+      <option value="xpath">XPath</option>
+      <option value="both">两者都复制</option>
+    </select>
+  </div>
+
+  <p class="hint">
+    按住 <kbd>Ctrl</kbd> + 点击页面元素即可捕获
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
